@@ -43,9 +43,9 @@ jobs:
           git diff
           echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-      # GitHub starts no pull_request workflows for a PR opened with the default
-      # GITHUB_TOKEN, so the release PR would never get its test runs. A GitHub
-      # App token does not have that restriction. Setup: see README-DEV.md
+      # workflow runs on a PR opened with the default GITHUB_TOKEN wait for a
+      # manual approval, and fail if nobody gives it within 30 days. A GitHub App
+      # token does not have that restriction. Setup: see README-DEV.md
       - name: Create GitHub App token
         id: app-token
         if: steps.check-version.outputs.update_required == 'true'

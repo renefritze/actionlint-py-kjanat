@@ -15,7 +15,7 @@ jobs:
     uses: asottile/workflows/.github/workflows/tox.yml@v1.11.1
     with:
       env: '["py311"]'
-      os: macos-14
+      os: macos-15
       wheel-tags: true
   # todo linux arm architecture is not tested
   main-linux:

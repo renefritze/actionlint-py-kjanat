@@ -66,8 +66,9 @@ python auto_update_main.py
 ## GitHub App for the update PR
 
 The daily job opens its PR with a GitHub App token. A PR opened with the default
-`GITHUB_TOKEN` does not start any `pull_request` workflow, so its required checks
-would never run. One-time setup:
+`GITHUB_TOKEN` gets its workflow runs in an approval-required state: somebody has
+to press *Approve workflows to run*, and the runs fail if that does not happen
+within 30 days. One-time setup:
 
 1. [Register a GitHub App][new-app] under the account that owns this repository.
    Any name and homepage URL will do; disable the webhook. Repository
@@ -136,7 +137,7 @@ to notice. `bdist_wheel` derives the macOS tag from the interpreter, and the
 runner's CPython is a universal2 build, so 1.13.0.41 shipped a wheel tagged
 `macosx_10_13_universal2` that contained only the thin arm64 binary
 `fetch_binaries` had selected. `universal2` matches an Intel Mac, so pip
-installed it there and the binary would not execute. The `macos-14` leg now
+installed it there and the binary would not execute. The `macos-15` leg now
 tags `macosx_11_0_arm64`, which no Intel Mac matches, so those installs fall
 back to the sdist and fetch the `darwin-x86_64` binary. Building an Intel wheel
 instead is not an option — GitHub retired the `macos-13` runner.
