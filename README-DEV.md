@@ -63,6 +63,27 @@ The script [auto_update_main.py](_custom_build/auto_update_main.py) scraps the r
 python auto_update_main.py
 ```
 
+## GitHub App for the update PR
+
+The daily job opens its PR with a GitHub App token. A PR opened with the default
+`GITHUB_TOKEN` does not start any `pull_request` workflow, so its required checks
+would never run. One-time setup:
+
+1. [Register a GitHub App][new-app] under the account that owns this repository.
+   Any name and homepage URL will do; disable the webhook. Repository
+   permissions: **Contents** and **Pull requests**, both *Read and write*.
+2. On the app's page, note the **Client ID** and generate a **private key**
+   (downloads a `.pem` file).
+3. Under *Install App*, install it on this repository only.
+4. In this repository, under *Settings > Secrets and variables > Actions*, add
+   - the variable `RELEASE_APP_CLIENT_ID`: the client ID
+   - the secret `RELEASE_APP_PRIVATE_KEY`: the full content of the `.pem` file
+
+Without these the job fails at `Create GitHub App token` as soon as there is an
+update to propose.
+
+[new-app]: https://github.com/settings/apps/new
+
 # Publishing
 
 Both release workflows upload with [PyPI trusted publishing][trusted-publishing] (OIDC).
